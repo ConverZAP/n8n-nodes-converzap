@@ -1,0 +1,52 @@
+{
+  "name": "n8n-nodes-converzap",
+  "version": "0.1.0",
+  "description": "n8n nodes for ConverZAP — WhatsApp official API: contacts, conversations, messages, deals, campaigns, automations and AI agents.",
+  "keywords": [
+    "n8n-community-node-package",
+    "converzap",
+    "whatsapp",
+    "whatsapp-cloud-api",
+    "crm"
+  ],
+  "license": "MIT",
+  "homepage": "https://developers.converzap.com",
+  "author": {
+    "name": "ConverZAP",
+    "email": "contato@converzap.com"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && for d in ConverZap ConverZapTrigger ConverZapPollTrigger; do cp nodes/ConverZap/converzap.png dist/nodes/$d/; done",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ConverZapApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ConverZap/ConverZap.node.js",
+      "dist/nodes/ConverZapTrigger/ConverZapTrigger.node.js",
+      "dist/nodes/ConverZapPollTrigger/ConverZapPollTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "2.16.0",
+    "typescript": "5.9.3",
+    "@types/node": "22.18.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ConverZAP/n8n-nodes-converzap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ConverZAP/n8n-nodes-converzap/issues"
+  }
+}

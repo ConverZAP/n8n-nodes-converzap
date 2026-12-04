@@ -1,0 +1,76 @@
+{
+  "name": "Google Sheets row \u2192 ConverZAP contact",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "event": "rowAdded"
+      },
+      "name": "New row in Google Sheets",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "upsert",
+        "phone": "={{ $json.phone }}",
+        "email": "={{ $json.email }}",
+        "additionalFields": {
+          "name": "={{ $json.name }}",
+          "labels": "lead-sheet"
+        }
+      },
+      "name": "Create or update contact",
+      "type": "n8n-nodes-converzap.converZap",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "converZapApi": {
+          "id": "",
+          "name": "ConverZAP API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New row in Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Create or update contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

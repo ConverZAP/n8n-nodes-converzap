@@ -1,0 +1,64 @@
+{
+  "name": "New ConverZAP deal \u2192 email to sales",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 5,
+              "unit": "minutes"
+            }
+          ]
+        },
+        "event": "newDeal"
+      },
+      "name": "New deal",
+      "type": "n8n-nodes-converzap.converZapPollTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "converZapApi": {
+          "id": "",
+          "name": "ConverZAP API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sales@example.com",
+        "subject": "=New deal: {{ $json.title }}",
+        "message": "=A new deal was created in ConverZAP.\nTitle: {{ $json.title }}\nValue: {{ $json.value }}\nStage: {{ $json.stage_id }}",
+        "options": {}
+      },
+      "name": "Email the sales team",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "New deal": {
+      "main": [
+        [
+          {
+            "node": "Email the sales team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
